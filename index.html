@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everyday Dabba — Ghar Ka Khana, Delivered Warm</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: '#FFFBF5',
+            saffron: '#D97706',
+            turmeric: '#F59E0B',
+            terracotta: '#C2410C',
+            charcoal: '#1F2937',
+            coriander: '#15803D',
+          },
+          boxShadow: {
+            warm: '0 12px 32px -10px rgba(194, 65, 12, 0.14)',
+            card: '0 8px 24px -8px rgba(31, 41, 55, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FFFBF5;
+      color: #1F2937;
+      font-family: 'Inter', sans-serif;
+    }
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(194, 65, 12, 0.11), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(21, 128, 61, 0.08), transparent 48%);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -14px rgba(194, 65, 12, 0.2);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+    /* Smooth slide-over drawer */
+    #cart-drawer {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #cart-drawer.drawer-open {
+      transform: translateX(0);
+    }
+    #cart-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    /* Hide scrollbar on filter pills for mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-charcoal">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-amber-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-turmeric via-saffron to-terracotta text-white flex items-center justify-center shadow-warm text-xl">
+          🍱
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-lg sm:text-xl text-charcoal tracking-tight group-hover:text-terracotta transition-colors">
+            Everyday Dabba
+          </div>
+          <div class="text-[11px] font-medium text-amber-800/80 tracking-wide">
+            everydaydabba.blogspot.com
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/80">
+        <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+        <a href="#weekly-tiffin" class="hover:text-terracotta transition-colors">Weekly Tiffin</a>
+        <a href="#recipes" class="hover:text-terracotta transition-colors">Recipes</a>
+        <a href="#subscribe" class="hover:text-terracotta transition-colors">Order / Subscribe</a>
+      </nav>
+
+      <!-- Cart Drawer Trigger -->
+      <button id="open-cart-btn" type="button"
+        class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal text-cream hover:bg-terracotta transition-colors text-sm font-semibold shadow-card active:scale-95">
+        <span>🛒</span>
+        <span class="hidden sm:inline">My Dabba</span>
+        <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-turmeric text-charcoal text-xs font-bold">
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="hero-pattern relative overflow-hidden pt-10 pb-14 lg:pt-16 lg:pb-20 border-b border-amber-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Copy Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coriander/10 border border-coriander/25 text-coriander text-xs font-semibold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-coriander animate-pulse"></span>
+          Freshly Cooked Morning &amp; Evening • Zero Preservatives
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal leading-[1.12] tracking-tight">
+          Ghar Ka Khana, <br class="hidden sm:block" />
+          <span class="text-terracotta italic">Delivered Warm</span> Every Day
+        </h1>
+
+        <p class="text-base sm:text-lg text-charcoal/75 max-w-2xl leading-relaxed">
+          Fresh, hygienic, homestyle Indian dabbas with daily rotating menus, less oil, and hand-ground spices — straight from our kitchen and beloved recipes on <span class="font-semibold text-amber-800">everydaydabba.blogspot.com</span>.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#menu" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-saffron to-terracotta text-white font-semibold text-sm sm:text-base shadow-warm hover:brightness-105 transition-all active:scale-95">
+            Explore Today's Dabba →
+          </a>
+          <a href="#recipes" class="px-6 py-3.5 rounded-full bg-white text-charcoal border border-amber-900/15 font-semibold text-sm sm:text-base hover:border-saffron hover:text-terracotta transition-all">
+            Browse Recipes
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+          <div class="bg-white/80 rounded-2xl border border-amber-900/10 p-3 flex items-center gap-2.5">
+            <span class="text-lg">🏡</span>
+            <span class="text-xs font-semibold text-charcoal">100% Home-Style</span>
+          </div>
+          <div class="bg-white/80 rounded-2xl border border-amber-900/10 p-3 flex items-center gap-2.5">
+            <span class="text-lg">🥬</span>
+            <span class="text-xs font-semibold text-charcoal">Pure Veg &amp; High-Protein</span>
+          </div>
+          <div class="bg-white/80 rounded-2xl border border-amber-900/10 p-3 flex items-center gap-2.5">
+            <span class="text-lg">₹</span>
+            <span class="text-xs font-semibold text-charcoal">₹99 Starting</span>
+          </div>
+          <div class="bg-white/80 rounded-2xl border border-amber-900/10 p-3 flex items-center gap-2.5">
+            <span class="text-lg">🔥</span>
+            <span class="text-xs font-semibold text-charcoal">Freshly Cooked Daily</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Card Column -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-amber-900/15 border-4 border-white bg-amber-100 aspect-[4/3] sm:aspect-[5/4]">
+          <img
+            src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80"
+            alt="Warm homestyle Indian thali dabba with dal, sabzi, rotis and rice"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-100 via-orange-100 to-amber-200 text-charcoal p-6 text-center">
+            <span class="text-7xl mb-3">🍛</span>
+            <p class="font-serif text-xl font-bold">Classic Ghar Ka Thali</p>
+            <p class="text-sm text-charcoal/70 mt-1">Served warm in leak-proof tiffins</p>
+          </div>
+
+          <!-- Floating Lunch Dispatch Pill -->
+          <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-lg border border-amber-900/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-coriander/15 text-coriander flex items-center justify-center text-lg">
+                🛵
+              </div>
+              <div>
+                <div class="text-xs font-bold text-charcoal">Today's Lunch Dispatch</div>
+                <div class="text-[11px] text-charcoal/65">Order before 11:30 AM • 12:30 PM delivery</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0">4.9 ★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TODAY'S DABBA MENU ==================== -->
+  <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Cooked This Morning</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">Today's Dabba Menu</h2>
+        <p class="text-sm sm:text-base text-charcoal/70 mt-1.5 max-w-xl">
+          Wholesome, balanced meals packed in hygienic containers. Add items to your Dabba box and check out in seconds.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== WEEKLY ROTATING TIFFIN PLAN ==================== -->
+  <section id="weekly-tiffin" class="bg-amber-50/70 border-y border-amber-900/10 py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-coriander">No Boring Repeats</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">Weekly Rotating Tiffin Plan</h2>
+        <p class="text-sm sm:text-base text-charcoal/70 mt-2">
+          Tap a day from Monday to Saturday to preview what's simmering for Lunch &amp; Dinner.
+        </p>
+      </div>
+
+      <!-- Day Selector Tabs -->
+      <div id="day-tabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Active Day Plan Card -->
+      <div id="day-plan-display" class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED BLOG RECIPES ==================== -->
+  <section id="recipes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-saffron">From everydaydabba.blogspot.com</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">Featured Blog Recipes</h2>
+        <p class="text-sm sm:text-base text-charcoal/70 mt-1.5">
+          Simple, tested everyday Indian recipes you can cook in your own kitchen.
+        </p>
+      </div>
+      <a href="#subscribe" class="text-sm font-semibold text-terracotta hover:underline">
+        Get weekly recipes on email →
+      </a>
+    </div>
+
+    <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== SUBSCRIPTION / CONTACT STRIP ==================== -->
+  <section id="subscribe" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="rounded-3xl bg-gradient-to-br from-charcoal via-[#292524] to-[#431407] text-cream p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-saffron/20 blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-turmeric/20 text-turmeric text-xs font-bold tracking-wider uppercase">
+            Weekly Menu &amp; Tiffin Trial
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+            Subscribe to Everyday Dabba
+          </h2>
+          <p class="text-sm sm:text-base text-amber-100/80 leading-relaxed">
+            Get our weekly rotating tiffin menu, exclusive trial discounts, and fresh blog recipes directly on WhatsApp or Email.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <form id="subscribe-form" class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="subscribe-input"
+              type="text"
+              required
+              placeholder="Enter your email or WhatsApp number"
+              class="flex-1 px-5 py-3.5 rounded-full bg-white/10 border border-white/20 text-white placeholder-amber-100/50 text-sm outline-none focus:border-turmeric focus:bg-white/15 transition-colors"
+            />
+            <button type="submit" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-turmeric to-saffron text-charcoal font-bold text-sm hover:brightness-105 transition-all active:scale-95 shrink-0">
+              Subscribe Free
+            </button>
+          </form>
+          <p id="subscribe-msg" class="hidden mt-3 text-sm text-emerald-300 font-medium"></p>
+          <p class="text-[11px] text-amber-100/50 mt-2.5">
+            Saved locally on your device for instant confirmation — zero spam, unsubscribe anytime.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal text-amber-50/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🍱</span>
+          <span class="font-serif font-bold text-xl text-white">Everyday Dabba</span>
+        </div>
+        <p class="text-xs leading-relaxed text-amber-50/65">
+          Homestyle Indian tiffin service &amp; food blog (<span class="text-turmeric">everydaydabba.blogspot.com</span>). Freshly cooked daily with love, balance, and zero preservatives.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Quick Links</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#menu" class="hover:text-turmeric transition-colors">Today's Menu</a></li>
+          <li><a href="#weekly-tiffin" class="hover:text-turmeric transition-colors">Weekly Tiffin Plan</a></li>
+          <li><a href="#recipes" class="hover:text-turmeric transition-colors">Blog Recipes</a></li>
+          <li><a href="#subscribe" class="hover:text-turmeric transition-colors">Subscribe</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Delivery Hours</h3>
+        <ul class="space-y-1.5 text-sm text-amber-50/70">
+          <li>Mon – Sat: 8:00 AM – 9:30 PM</li>
+          <li>Lunch Slot: 12:00 PM – 2:00 PM</li>
+          <li>Dinner Slot: 7:00 PM – 9:00 PM</li>
+          <li>Sunday: Closed (Blog day! ✍️)</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Hygiene &amp; Quality</h3>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 text-xs space-y-1.5 text-amber-50/75">
+          <div class="font-semibold text-emerald-400">✓ FSSAI-Style Hygiene Promise</div>
+          <p>Fresh vegetables daily, filtered cooking water, sanitized steel &amp; leak-proof packaging, and cold-pressed oils.</p>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-amber-50/50 px-4">
+      © 2026 Everyday Dabba • everydaydabba.blogspot.com • Made with warmth &amp; spices.
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs hidden opacity-0"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full flex flex-col border-l border-amber-900/10">
+    <div class="px-6 py-5 border-b border-amber-900/10 flex items-center justify-between bg-white">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-charcoal">Your Dabba Box</h3>
+        <p class="text-xs text-charcoal/60">Freshly packed &amp; delivered warm</p>
+      </div>
+      <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full bg-amber-50 hover:bg-amber-100 text-charcoal flex items-center justify-center text-xl transition-colors" aria-label="Close cart">
+        ×
+      </button>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Cart Summary & Checkout -->
+    <div class="p-6 bg-white border-t border-amber-900/10 space-y-3">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-charcoal/70">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="flex justify-between text-charcoal/70">
+          <span>GST (5%)</span>
+          <span id="cart-gst">₹0</span>
+        </div>
+        <div class="flex justify-between text-charcoal/70">
+          <span>Delivery</span>
+          <span class="text-coriander font-semibold">FREE</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-amber-900/10">
+          <span>Total Payable</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+
+      <button id="place-order-btn" type="button"
+        class="w-full py-3.5 rounded-full bg-gradient-to-r from-saffron to-terracotta text-white font-bold text-sm shadow-warm hover:brightness-105 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+        Place Demo Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== RECIPE MODAL ==================== -->
+  <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-amber-900/15">
+      <div id="recipe-modal-content">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER CONFIRMATION MODAL ==================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-7 text-center space-y-4 shadow-2xl border border-amber-900/15">
+      <div class="w-16 h-16 mx-auto rounded-full bg-coriander/15 text-coriander flex items-center justify-center text-3xl">
+        ✅
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-charcoal">Order Confirmed!</h3>
+      <p id="order-modal-text" class="text-sm text-charcoal/75 leading-relaxed"></p>
+      <button id="close-order-modal-btn" type="button" class="w-full py-3 rounded-full bg-charcoal text-white font-semibold text-sm hover:bg-terracotta transition-colors">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-charcoal text-cream text-sm font-medium shadow-xl flex items-center gap-2">
+    <span id="toast-icon">🍱</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- DATA: MENU ITEMS ----------
+    const CATEGORIES = ['All', 'Veg Dabba', 'High-Protein', 'South Indian', 'Add-ons & Sides'];
+
+    const MENU_ITEMS = [
+      {
+        id: 'classic-veg-dabba',
+        name: 'Classic Ghar Ka Veg Dabba',
+        price: 120,
+        category: 'Veg Dabba',
+        badge: 'Bestseller',
+        emoji: '🍛',
+        img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80',
+        desc: 'Dal Tadka, Seasonal Sabzi, 4 Ghee Phulkas, Steamed Rice, Salad & Pickle',
+        cal: '620 kcal',
+      },
+      {
+        id: 'executive-paneer-thali',
+        name: 'Executive Paneer Thali',
+        price: 165,
+        category: 'Veg Dabba',
+        badge: 'Chef Special',
+        emoji: '🥘',
+        img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80',
+        desc: 'Paneer Butter Masala, Jeera Rice, Dal Makhani, 3 Butter Rotis, Gulab Jamun',
+        cal: '780 kcal',
+      },
+      {
+        id: 'fit-high-protein',
+        name: 'Fit & High-Protein Dabba',
+        price: 180,
+        category: 'High-Protein',
+        badge: '32g Protein',
+        emoji: '🥗',
+        img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80',
+        desc: 'Moong Dal Chilla / Paneer Bhurji, Quinoa/Brown Rice, Sprouts Salad, Curd',
+        cal: '540 kcal',
+      },
+      {
+        id: 'south-indian-box',
+        name: 'South Indian Comfort Box',
+        price: 140,
+        category: 'South Indian',
+        badge: 'Light & Fresh',
+        emoji: '🥞',
+        img: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80',
+        desc: '3 Soft Idlis / Uttapam, Sambhar, Coconut Chutney, Lemon Rice',
+        cal: '510 kcal',
+      },
+      {
+        id: 'rajma-chawal-bowl',
+        name: 'Homestyle Rajma Chawal Bowl',
+        price: 110,
+        category: 'Veg Dabba',
+        badge: 'Comfort Bowl',
+        emoji: '🍲',
+        img: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80',
+        desc: 'Punjabi Rajma, Basmati Rice, Mint Chutney, Pickled Onions',
+        cal: '560 kcal',
+      },
+      {
+        id: 'lassi-raita-combo',
+        name: 'Sweet Lassi & Raita Combo',
+        price: 55,
+        category: 'Add-ons & Sides',
+        badge: 'Chilled Side',
+        emoji: '🥛',
+        img: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80',
+        desc: 'Chilled Kesariya Lassi & Roasted Jeera Boondi Raita',
+        cal: '210 kcal',
+      },
+    ];
+
+    // ---------- DATA: WEEKLY ROTATING TIFFIN PLAN ----------
+    const WEEKLY_PLAN = {
+      Mon: {
+        lunch: { title: 'Yellow Dal Tadka & Aloo Gobi', items: '4 Ghee Phulkas, Steamed Rice, Green Salad, Mango Pickle', tag: 'Classic North Indian' },
+        dinner: { title: 'Matar Paneer & Jeera Rice', items: '3 Soft Rotis, Cucumber Raita, Roasted Papad', tag: 'Comfort Dinner' },
+      },
+      Tue: {
+        lunch: { title: 'Punjabi Rajma Masala', items: 'Steamed Basmati Rice, 2 Phulkas, Mint Chutney, Pickled Onions', tag: 'Homestyle Favourite' },
+        dinner: { title: 'Moong Dal Khichdi & Kadhi', items: 'Ghee Tadka, Crispy Papad, Homemade Pickle', tag: 'Light & Soothing' },
+      },
+      Wed: {
+        lunch: { title: 'Palak Paneer & Dal Fry', items: '4 Tawa Rotis, Pulao, Fresh Sprouts Salad', tag: 'Iron-Rich' },
+        dinner: { title: 'South Indian Uttapam Plate', items: '2 Veg Uttapams, Hot Sambhar, Coconut Chutney', tag: 'Southern Special' },
+      },
+      Thu: {
+        lunch: { title: 'Chole Masala & Jeera Rice', items: '3 Wheat Puris / Phulkas, Onion Salad, Boondi Raita', tag: 'Hearty Midweek' },
+        dinner: { title: 'Mix Veg Sabzi & Arhar Dal', items: '4 Phulkas, Steamed Rice, Lemon Wedge', tag: 'Balanced Light' },
+      },
+      Fri: {
+        lunch: { title: 'Dal Makhani & Shahi Paneer', items: '3 Butter Rotis, Peas Pulao, 1 Gulab Jamun', tag: 'Friday Treat' },
+        dinner: { title: 'Stuffed Aloo Paratha Combo', items: '2 Parathas, Fresh Curd, Mint Chutney, Pickle', tag: 'Desi Classic' },
+      },
+      Sat: {
+        lunch: { title: 'Kadai Veg & Panchmel Dal', items: '4 Ghee Phulkas, Jeera Rice, Kachumber Salad', tag: 'Weekend Special' },
+        dinner: { title: 'Idli Sambhar & Lemon Rice', items: '3 Soft Idlis, Coconut Chutney, Tomato Chutney', tag: 'Easy Digestion' },
+      },
+    };
+
+    // ---------- DATA: FEATURED BLOG RECIPES ----------
+    const RECIPES = [
+      {
+        id: 'dal-tadka',
+        title: '15-Minute Restaurant-Style Dal Tadka',
+        time: '15 mins',
+        servings: '3 servings',
+        difficulty: 'Easy',
+        emoji: '🍲',
+        img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80',
+        summary: 'Silky yellow lentils finished with a smoky ghee, garlic, jeera, and Kashmiri chilli tadka.',
+        ingredients: [
+          '1 cup toor dal (pigeon peas), rinsed',
+          '1 medium tomato & 1 small onion, finely chopped',
+          '2 tbsp desi ghee',
+          '1 tsp cumin seeds (jeera) & pinch of hing',
+          '4 garlic cloves, sliced + 2 dried red chillies',
+          '½ tsp turmeric, 1 tsp Kashmiri red chilli powder, salt',
+        ],
+        steps: [
+          'Pressure cook toor dal with 2.5 cups water, turmeric, and salt for 3 whistles until soft.',
+          'Lightly whisk the dal with a ladle so it turns creamy while keeping a homestyle texture.',
+          'Heat ghee in a small tadka pan. Add cumin seeds, hing, dried red chillies, and sliced garlic.',
+          'Once garlic turns golden, add onions and tomatoes; sauté until soft and glossy.',
+          'Turn off the heat, stir in Kashmiri red chilli powder, and pour the sizzling tadka over the dal. Garnish with fresh coriander!',
+        ],
+      },
+      {
+        id: 'soft-phulkas',
+        title: 'Soft Phulkas That Stay Puffing for Hours',
+        time: '20 mins',
+        servings: '8 phulkas',
+        difficulty: 'Easy',
+        emoji: '🫓',
+        img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80',
+        summary: 'The exact hydration, resting time, and tawa temperature trick for pillowy-soft tiffin rotis.',
+        ingredients: [
+          '2 cups whole wheat atta (chakki fresh)',
+          '¾ cup lukewarm water (add gradually)',
+          '½ tsp salt (optional)',
+          '1 tsp oil or ghee for kneading',
+          'Extra ghee for brushing warm phulkas',
+        ],
+        steps: [
+          'Mix atta and salt, then add lukewarm water little by little to form a soft, non-sticky dough.',
+          'Knead for 5 minutes until smooth, cover with a damp cloth, and rest for 15 minutes.',
+          'Divide into small balls, dust lightly with flour, and roll into even thin circles.',
+          'Place on a hot tawa; flip after 15 seconds when tiny bubbles appear, then flip again onto direct flame to puff.',
+          'Brush lightly with ghee and wrap in a clean cotton napkin before packing in your dabba.',
+        ],
+      },
+      {
+        id: 'moong-dal-chilla',
+        title: 'Crispy Moong Dal Chilla for Busy Mornings',
+        time: '12 mins',
+        servings: '4 chillas',
+        difficulty: 'Easy',
+        emoji: '🥞',
+        img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80',
+        summary: 'High-protein savoury lentil crepes stuffed with spiced paneer and fresh coriander.',
+        ingredients: [
+          '1 cup yellow moong dal (soaked 2 hours)',
+          '1-inch ginger piece & 1 green chilli',
+          '½ tsp cumin seeds, ¼ tsp turmeric, salt',
+          '100g grated paneer + chopped coriander & onion',
+          'Oil or ghee for roasting',
+        ],
+        steps: [
+          'Drain soaked moong dal and blend with ginger, green chilli, cumin, and a splash of water into a smooth batter.',
+          'Season with turmeric and salt. The batter should have a pouring dosa-like consistency.',
+          'Heat a non-stick tawa on medium, grease lightly, and spread a ladle of batter in a thin circle.',
+          'Drizzle a few drops of oil around the edges. Once golden and crisp, add spiced paneer filling.',
+          'Fold gently and serve hot with green mint chutney.',
+        ],
+      },
+    ];
+
+    // ---------- STATE ----------
+    let activeCategory = 'All';
+    let activeDay = 'Mon';
+    let cart = [];
+
+    try {
+      const savedCart = localStorage.getItem('everydaydabba_cart');
+      if (savedCart) cart = JSON.parse(savedCart);
+    } catch (e) {}
+
+    // ---------- HELPERS ----------
+    function saveCart() {
+      try {
+        localStorage.setItem('everydaydabba_cart', JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function showToast(msg, icon = '🍱') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      t.classList.remove('hidden');
+      clearTimeout(window.__dbToast);
+      window.__dbToast = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // ---------- RENDER MENU & FILTERS ----------
+    function renderCategoryTabs() {
+      const el = document.getElementById('category-tabs');
+      el.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        return `
+          <button type="button" data-cat="${cat}"
+            class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+              active
+                ? 'bg-charcoal text-cream border-charcoal shadow-sm'
+                : 'bg-white text-charcoal/80 border-amber-900/15 hover:border-saffron hover:text-terracotta'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      el.querySelectorAll('.cat-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderMenuGrid();
+        });
+      });
+    }
+
+    function renderMenuGrid() {
+      const el = document.getElementById('menu-grid');
+      const items = activeCategory === 'All'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter((i) => i.category === activeCategory);
+
+      el.innerHTML = items.map((item) => `
+        <article class="bg-white rounded-3xl overflow-hidden border border-amber-900/10 shadow-card card-hover flex flex-col">
+          <div class="relative h-48 bg-amber-100 overflow-hidden">
+            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-100 to-orange-100 text-6xl">
+              ${item.emoji}
+            </div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-charcoal text-[11px] font-bold shadow-sm">
+              ${item.badge}
+            </span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-charcoal/80 text-white text-[11px] font-medium">
+              ${item.cal}
+            </span>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-serif font-bold text-lg text-charcoal leading-snug">${item.name}</h3>
+              <span class="font-bold text-terracotta text-lg shrink-0">₹${item.price}</span>
+            </div>
+            <p class="text-sm text-charcoal/70 mt-2 leading-relaxed flex-1">${item.desc}</p>
+
+            <div class="mt-4 pt-3 border-t border-amber-900/10 flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-coriander">
+                <span class="w-2.5 h-2.5 rounded-sm border border-coriander flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coriander"></span>
+                </span>
+                Pure Veg
+              </span>
+              <button type="button" data-add="${item.id}"
+                class="add-to-dabba px-4 py-2 rounded-full bg-amber-50 hover:bg-terracotta text-terracotta hover:text-white border border-saffron/40 hover:border-terracotta text-xs font-bold transition-all active:scale-95">
+                + Add to Dabba
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      el.querySelectorAll('.add-to-dabba').forEach((btn) => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.add));
+      });
+    }
+
+    // ---------- CART LOGIC ----------
+    function addToCart(id) {
+      const item = MENU_ITEMS.find((i) => i.id === id);
+      if (!item) return;
+      const existing = cart.find((c) => c.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: item.price, emoji: item.emoji, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      showToast(`Added ${item.name} to your Dabba!`);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex((c) => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById('cart-count-badge').textContent = count;
+
+      const listEl = document.getElementById('cart-items');
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const gst = Math.round(subtotal * 0.05);
+      const total = subtotal + gst;
+
+      document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
+      document.getElementById('cart-gst').textContent = `₹${gst}`;
+      document.getElementById('cart-total').textContent = `₹${total}`;
+      document.getElementById('place-order-btn').disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-charcoal/60">
+            <span class="text-5xl mb-3">🍱</span>
+            <p class="font-serif font-bold text-lg text-charcoal">Your Dabba is empty</p>
+            <p class="text-sm mt-1">Add a warm homestyle meal from today's menu.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = cart.map((item) => `
+        <div class="bg-white rounded-2xl p-4 border border-amber-900/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-xl shrink-0">${item.emoji}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-charcoal truncate">${item.name}</div>
+              <div class="text-xs font-bold text-terracotta">₹${item.price} each</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-dec="${item.id}" class="qty-dec w-7 h-7 rounded-full bg-amber-50 hover:bg-amber-100 text-charcoal font-bold text-sm">−</button>
+            <span class="w-5 text-center text-sm font-bold">${item.qty}</span>
+            <button type="button" data-inc="${item.id}" class="qty-inc w-7 h-7 rounded-full bg-amber-50 hover:bg-amber-100 text-charcoal font-bold text-sm">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.qty-dec').forEach((b) => b.addEventListener('click', () => changeQty(b.dataset.dec, -1)));
+      listEl.querySelectorAll('.qty-inc').forEach((b) => b.addEventListener('click', () => changeQty(b.dataset.inc, 1)));
+    }
+
+    function openCart() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.add('drawer-open');
+      });
+    }
+
+    function closeCart() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.remove('drawer-open');
+      setTimeout(() => backdrop.classList.add('hidden'), 260);
+    }
+
+    // ---------- WEEKLY TIFFIN PLAN ----------
+    function renderWeeklyPlan() {
+      const days = Object.keys(WEEKLY_PLAN);
+      const tabsEl = document.getElementById('day-tabs');
+      tabsEl.innerHTML = days.map((d) => {
+        const active = d === activeDay;
+        return `
+          <button type="button" data-day="${d}"
+            class="day-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all border ${
+              active
+                ? 'bg-terracotta text-white border-terracotta shadow-warm'
+                : 'bg-white text-charcoal border-amber-900/15 hover:border-saffron'
+            }">
+            ${d}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('.day-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDay = btn.dataset.day;
+          renderWeeklyPlan();
+        });
+      });
+
+      const plan = WEEKLY_PLAN[activeDay];
+      document.getElementById('day-plan-display').innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-amber-900/10 shadow-card space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">☀️ Lunch • 12:30 PM</span>
+            <span class="text-xs font-semibold text-coriander">${plan.lunch.tag}</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-charcoal">${plan.lunch.title}</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">${plan.lunch.items}</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-amber-900/10 shadow-card space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold">🌙 Dinner • 7:30 PM</span>
+            <span class="text-xs font-semibold text-terracotta">${plan.dinner.tag}</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-charcoal">${plan.dinner.title}</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">${plan.dinner.items}</p>
+        </div>
+      `;
+    }
+
+    // ---------- RECIPES & MODAL ----------
+    function renderRecipes() {
+      const el = document.getElementById('recipes-grid');
+      el.innerHTML = RECIPES.map((r) => `
+        <article class="bg-white rounded-3xl overflow-hidden border border-amber-900/10 shadow-card card-hover flex flex-col">
+          <div class="relative h-44 bg-amber-100 overflow-hidden">
+            <img src="${r.img}" alt="${r.title}" class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-100 to-orange-100 text-5xl">
+              ${r.emoji}
+            </div>
+            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-charcoal text-[11px] font-bold">
+              ⏱ ${r.time}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-saffron">${r.difficulty} • ${r.servings}</div>
+            <h3 class="font-serif text-xl font-bold text-charcoal mt-1 leading-snug">${r.title}</h3>
+            <p class="text-sm text-charcoal/70 mt-2 leading-relaxed flex-1">${r.summary}</p>
+            <button type="button" data-recipe="${r.id}"
+              class="read-recipe-btn mt-4 w-full py-2.5 rounded-full bg-cream hover:bg-charcoal text-charcoal hover:text-white border border-amber-900/15 font-semibold text-sm transition-colors">
+              Read Recipe →
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      el.querySelectorAll('.read-recipe-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openRecipeModal(btn.dataset.recipe));
+      });
+    }
+
+    function openRecipeModal(id) {
+      const r = RECIPES.find((x) => x.id === id);
+      if (!r) return;
+      const content = document.getElementById('recipe-modal-content');
+      content.innerHTML = `
+        <div class="relative h-56 bg-amber-100">
+          <img src="${r.img}" alt="${r.title}" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+          <button type="button" id="close-recipe-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 text-charcoal text-xl font-bold shadow-md flex items-center justify-center hover:bg-amber-50">×</button>
+        </div>
+        <div class="p-6 sm:p-8 space-y-6">
+          <div>
+            <div class="flex flex-wrap gap-2 text-xs font-bold text-saffron uppercase tracking-wide">
+              <span>⏱ ${r.time}</span>
+              <span>•</span>
+              <span>🍽 ${r.servings}</span>
+              <span>•</span>
+              <span>${r.difficulty}</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1">${r.title}</h3>
+          </div>
+
+          <div>
+            <h4 class="font-serif text-lg font-bold text-charcoal mb-2">Ingredients</h4>
+            <ul class="space-y-1.5 text-sm text-charcoal/80 list-disc pl-5">
+              ${r.ingredients.map((ing) => `<li>${ing}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-serif text-lg font-bold text-charcoal mb-2">Step-by-Step Instructions</h4>
+            <ol class="space-y-2.5 text-sm text-charcoal/80 list-decimal pl-5">
+              ${r.steps.map((s) => `<li class="leading-relaxed">${s}</li>`).join('')}
+            </ol>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('close-recipe-modal').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    }
+
+    // ---------- EVENTS ----------
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    document.getElementById('cart-backdrop').addEventListener('click', closeCart);
+
+    document.getElementById('place-order-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const total = subtotal + Math.round(subtotal * 0.05);
+      const orderId = 'ED-' + Math.floor(100000 + Math.random() * 900000);
+
+      try {
+        localStorage.setItem('everydaydabba_last_order', JSON.stringify({ orderId, items: cart, total, placedAt: new Date().toISOString() }));
+      } catch (e) {}
+
+      cart = [];
+      saveCart();
+      updateCartUI();
+      closeCart();
+
+      document.getElementById('order-modal-text').textContent =
+        `Your demo order ${orderId} for ₹${total} has been saved locally. Thank you for choosing Everyday Dabba!`;
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('close-order-modal-btn').addEventListener('click', () => {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('recipe-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'recipe-modal') {
+        e.currentTarget.classList.add('hidden');
+        e.currentTarget.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('subscribe-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('subscribe-input').value.trim();
+      if (!val) return;
+      try {
+        localStorage.setItem('everydaydabba_subscriber', val);
+      } catch (err) {}
+      const msg = document.getElementById('subscribe-msg');
+      msg.textContent = `✓ You're subscribed! We saved "${val}" locally for weekly menus & recipes.`;
+      msg.classList.remove('hidden');
+      document.getElementById('subscribe-input').value = '';
+    });
+
+    // ---------- INIT ----------
+    renderCategoryTabs();
+    renderMenuGrid();
+    renderWeeklyPlan();
+    renderRecipes();
+    updateCartUI();
+  </script>
+</body>
+</html>
